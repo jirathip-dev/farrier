@@ -22,7 +22,7 @@ Line counts are from each repo's integration branch on 2026-11-20. "Kept" lines 
 | all three | `.github/workflows/release.yml`, `scripts/release-sign.sh` | gatekeeper's release workflow, under [contract.md](contract.md) | the call |
 
 About 1,200 lines leave cooee, shed and drover (about 295, 310 and 600), and about 90 more with beacon. farrier is
-about 1,650 lines under a cap of 2,000. Tests of behaviour farrier now owns move with it; they are not copied.
+about 1,650 lines. Tests of behaviour farrier now owns move with it; they are not copied.
 
 ## Before and after, per consumer
 

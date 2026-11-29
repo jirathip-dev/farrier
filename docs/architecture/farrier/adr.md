@@ -124,7 +124,7 @@ are.
 - **farrier depends on gatekeeper for nothing at build time**, and gatekeeper only runs the released `farrier`
   tool. So farrier cuts its own first releases, under the same contract and signed with the same key, and its CI
   checks them with itself; once gatekeeper's release workflow ships, farrier moves to it like every consumer.
-- **Size.** About 1,650 lines in farrier (cap 2,000) against about 1,200 leaving the three consumers: more code in
+- **Size.** About 1,650 lines in farrier against about 1,200 leaving the three consumers: more code in
   total, because every consumer gains what only one had, and the next fix lands once. The numbers per file are in
   [adoption.md](adoption.md).
 - **Hot files.** farrier starts with none: its lists are folders (below). In the consumers, drover's `timer.rs`
