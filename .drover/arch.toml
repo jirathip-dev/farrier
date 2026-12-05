@@ -1,9 +1,5 @@
-generated = ["fixtures/units/*", "skill/farrier/examples/*.md", "crates/farrier/src/gen/skill.rs"]
+generated = ["fixtures/units/*"]
 generate = "just gen"
-
-[[collect]]
-dir = "fixtures/releases"
-glob = "*/case.toml"
 
 [[collect]]
 dir = "ci/lint-fixtures/rust"
@@ -29,20 +25,20 @@ max_fn_lines = 60
 [[ban]]
 pattern = "Command::new"
 paths = ["crates/*/src/**"]
-except = ["crates/farrier-service/src/ctl.rs", "crates/farrier-update/src/tool.rs"]
-reason = "#1: processes start only in ctl (launchctl, systemctl) and tool (git, curl, codesign, a staged binary)"
+except = ["crates/farrier-service/src/ctl.rs"]
+reason = "#1: processes start only in ctl (launchctl, systemctl)"
 
 [[ban]]
 pattern = "thread::sleep"
 paths = ["crates/*/src/**"]
-except = ["crates/farrier-service/src/ctl.rs", "crates/farrier-update/src/tool.rs"]
-reason = "#1: only ctl and tool wait, so every other module is tested without a clock"
+except = ["crates/farrier-service/src/ctl.rs"]
+reason = "#1: only ctl waits, so every other module is tested without a clock"
 
 [[ban]]
 pattern = "target_os"
 paths = ["crates/*/src/**"]
-except = ["crates/farrier-service/src/env.rs", "crates/farrier-update/src/id.rs"]
-reason = "#1: the platform is a value (Env, Target), so every OS compiles and tests both"
+except = ["crates/farrier-service/src/env.rs"]
+reason = "#1: the platform is a value (Env), so every OS compiles and tests both"
 
 [[layer]]
 name = "job"
@@ -71,44 +67,3 @@ name = "service"
 paths = ["crates/farrier-service/src/service.rs"]
 mods = ["crate::service", "farrier_service"]
 may_use = ["job", "env", "render", "ctl"]
-
-[[layer]]
-name = "id"
-paths = ["crates/farrier-update/src/id.rs"]
-mods = ["crate::id"]
-
-[[layer]]
-name = "contract"
-paths = ["crates/farrier-update/src/contract.rs"]
-mods = ["crate::contract", "farrier_update::contract"]
-may_use = ["id"]
-
-[[layer]]
-name = "tool"
-paths = ["crates/farrier-update/src/tool.rs"]
-mods = ["crate::tool"]
-may_use = ["id"]
-
-[[layer]]
-name = "stage"
-paths = ["crates/farrier-update/src/stage.rs"]
-mods = ["crate::stage"]
-may_use = ["id", "contract", "tool"]
-
-[[layer]]
-name = "swap"
-paths = ["crates/farrier-update/src/swap.rs"]
-mods = ["crate::swap"]
-may_use = ["id"]
-
-[[layer]]
-name = "state"
-paths = ["crates/farrier-update/src/state.rs"]
-mods = ["crate::state"]
-may_use = ["id"]
-
-[[layer]]
-name = "updater"
-paths = ["crates/farrier-update/src/updater/**"]
-mods = ["crate::updater", "farrier_update"]
-may_use = ["id", "contract", "tool", "stage", "swap", "state", "service"]

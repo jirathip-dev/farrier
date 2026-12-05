@@ -1,5 +1,10 @@
 # farrier-service
 
+```toml
+[dependencies]
+farrier-service = "0.1"
+```
+
 One `Job` value is a per-user launchd job on macOS and a `systemctl --user` unit on Linux. `Service` writes,
 loads, starts, stops, restarts and removes it; every verb is idempotent. The crate uses std only.
 

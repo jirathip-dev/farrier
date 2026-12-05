@@ -76,8 +76,8 @@ gate_arch() {
   cp "$fx/arch/process.rs" "$t/crates/farrier-service/src/stray.rs"
   run 'Command::new' "arch: $fx/arch/process.rs as farrier-service's stray.rs" bash -c 'cd "$1" && git add -A && "$2" arch-check' _ "$t" "$drover"
   git -C "$t" rm -qf crates/farrier-service/src/stray.rs
-  cp "$fx/arch/stale-skill.rs" "$t/crates/farrier/src/gen/skill.rs"
-  run 'differs from what' "arch: $fx/arch/stale-skill.rs as the generated skill list" bash -c 'cd "$1" && git add -A && "$2" arch-check' _ "$t" "$drover"
+  cp "$fx/arch/stale-unit.service" "$t/fixtures/units/dev.shed.serve.service"
+  run 'differs from what' "arch: $fx/arch/stale-unit.service as a generated unit" bash -c 'cd "$1" && git add -A && "$2" arch-check' _ "$t" "$drover"
 }
 gate_budget() {
   run 'over budget' "budget: $fx/budget/over.times" sh scripts/budget.sh "$fx/budget/over.times"

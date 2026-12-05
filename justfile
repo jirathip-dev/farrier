@@ -8,7 +8,7 @@ check:
     export FARRIER_TIMES="${DROVER_SCRATCH_TARGET:-${RUNNER_TEMP:-${TMPDIR:-/tmp}}}/farrier-check-times"
     : >"$FARRIER_TIMES"
     start=$(date +%s)
-    for gate in fmt clippy test fixtures deny actionlint rules arch; do
+    for gate in fmt clippy test package fixtures deny actionlint rules arch; do
         scripts/timed.sh "$gate" just "$gate"
     done
     echo "check $(($(date +%s) - start))" >>"$FARRIER_TIMES"
@@ -17,7 +17,6 @@ check:
 
 # Every generated file (.drover/arch.toml `generated`); arch-check fails on a difference.
 gen:
-    scripts/gen-skill.sh
     rm -rf fixtures/units
     cargo run -q --locked -p farrier-service --example units -- fixtures/units
 
@@ -34,8 +33,10 @@ test:
     cargo fetch --locked
     cargo test --workspace --locked --no-run
     scripts/timed.sh test-farrier-service cargo test --locked -q -p farrier-service
-    scripts/timed.sh test-farrier-update cargo test --locked -q -p farrier-update
-    scripts/timed.sh test-farrier cargo test --locked -q -p farrier
+
+# The crates.io package: only the include list is packed, and it builds on its own.
+package:
+    cargo publish --locked -p farrier-service --dry-run
 
 # Each gate's must-fail fixture in ci/lint-fixtures fails its gate (`just fixtures rules` runs one).
 fixtures *gates:

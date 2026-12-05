@@ -7,7 +7,7 @@ version = "0.1.0"
 edition = "2024"
 license = "MIT"
 publish = false
-repository = "https://github.com/jirathip-dev/farrier"
+repository = "https://gitlab.com/guyjrt/farrier"
 
 [workspace.lints.clippy]
 pedantic = { level = "deny", priority = -1 }

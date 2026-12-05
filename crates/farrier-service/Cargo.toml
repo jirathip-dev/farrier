@@ -1,10 +1,15 @@
 [package]
 name = "farrier-service"
+description = "Install, start, restart and remove a per-user launchd or systemd job from one value"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-publish.workspace = true
+publish = true
 repository.workspace = true
+readme = "README.md"
+keywords = ["launchd", "systemd", "daemon", "service", "install"]
+categories = ["os", "os::macos-apis", "os::unix-apis"]
+include = ["Cargo.toml", "README.md", "src/**/*.rs"]
 
 [lints]
 workspace = true

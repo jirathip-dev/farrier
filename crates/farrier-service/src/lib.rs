@@ -1,4 +1,4 @@
-#![doc = include_str!("../../../skill/farrier/service.md")]
+#![doc = include_str!("../README.md")]
 #![allow(
     clippy::missing_errors_doc,
     reason = "a public item gets one doc line; every error is an `Error` variant"
