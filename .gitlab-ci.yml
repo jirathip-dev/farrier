@@ -7,7 +7,12 @@ publish-farrier-service:
     CRATES_IO_ID_TOKEN:
       aud: crates.io
   script:
-    - test "$CI_COMMIT_TAG" = "v$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)"
+    - version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)
+    - test "$CI_COMMIT_TAG" = "v$version"
+    - >-
+      if curl -fsS -o /dev/null -A 'farrier-publish (https://gitlab.com/guyjrt/farrier)'
+      "https://crates.io/api/v1/crates/farrier-service/$version";
+      then echo "farrier-service $version is on crates.io already"; exit 0; fi
     - >-
       token=$(curl -fsS -X POST https://crates.io/api/v1/trusted_publishing/tokens
       -H 'Content-Type: application/json' -d "{\"jwt\":\"$CRATES_IO_ID_TOKEN\"}"
